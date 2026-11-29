@@ -1,9 +1,11 @@
 import uuid
 
+from pydantic_extra_types import Color
 from sqlalchemy import ForeignKey, PrimaryKeyConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
+from app.models.types import ColorType
 
 
 class ScheduleSection(Base):
@@ -15,3 +17,4 @@ class ScheduleSection(Base):
   section_id: Mapped[uuid.UUID] = mapped_column(
     ForeignKey('sections.id', ondelete='CASCADE')
   )
+  color: Mapped[Color] = mapped_column(ColorType())

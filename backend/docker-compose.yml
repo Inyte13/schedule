@@ -1,0 +1,29 @@
+name: schedule
+services:
+  bd:
+    image: postgres:16
+    command: ["postgres", "-p", "${POSTGRES_DOCKER_PORT}"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "${POSTGRES_PORT}:${POSTGRES_DOCKER_PORT}"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+
+  backend:
+    build: .
+    ports:
+      - "${BACKEND_PORT}:${BACKEND_DOCKER_PORT}"
+    volumes:
+      - .:/backend
+      - backend-venv:/backend/.venv
+    env_file:
+      - .env
+    depends_on:
+      - bd
+
+volumes:
+  backend-venv:
+  postgres:

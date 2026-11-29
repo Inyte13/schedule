@@ -1,7 +1,7 @@
 import uuid
 from datetime import date, datetime
 
-from sqlalchemy import DateTime, Uuid, func
+from sqlalchemy import DateTime, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
@@ -9,9 +9,7 @@ from app.core.database import Base
 
 class User(Base):
   __tablename__ = 'users'
-  id: Mapped[uuid.UUID] = mapped_column(
-    Uuid, primary_key=True, default=uuid.uuid4
-  )
+  id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
   google_id: Mapped[str] = mapped_column(unique=True, index=True)
   email: Mapped[str] = mapped_column(unique=True, index=True)
   email_verified: Mapped[bool]

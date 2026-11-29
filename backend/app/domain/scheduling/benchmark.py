@@ -48,21 +48,24 @@ course_sections_schedule = {
   for sections in data_text.values()
 }
 
-n = 100
-start = time.perf_counter()
-for _ in range(n):
-  dom(course_sections_schedule)
-end = time.perf_counter()
-print('dom:', (end - start) / n)
+# n = 100
+# start = time.perf_counter()
+# for _ in range(n):
+#   dom(course_sections_schedule)
+# end = time.perf_counter()
+# print('dom:', (end - start) / n)
 
-start = time.perf_counter()
-for _ in range(n):
-  dom_con_desempate(course_sections_schedule)
-end = time.perf_counter()
-print('dom_con_desempate:', (end - start) / n)
+# start = time.perf_counter()
+# for _ in range(n):
+#   dom_con_desempate(course_sections_schedule)
+# end = time.perf_counter()
+# print('dom_con_desempate:', (end - start) / n)
 
-start = time.perf_counter()
-for _ in range(n):
-  solve(course_sections_schedule)
-end = time.perf_counter()
-print('solve:', (end - start) / n)
+# start = time.perf_counter()
+# for _ in range(n):
+#   solve(course_sections_schedule)
+# end = time.perf_counter()
+# print('solve:', (end - start) / n)
+
+combinations = dom(course_sections_schedule)
+print(len(combinations))

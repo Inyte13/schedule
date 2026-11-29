@@ -1,17 +1,14 @@
 import uuid
 
-from pydantic_extra_types import Color
-from sqlalchemy import ForeignKey, String, Uuid
+from sqlalchemy import ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
-from app.models.types import ColorType
 
 
 class Course(Base):
   __tablename__ = 'courses'
   id: Mapped[uuid.UUID] = mapped_column(
-    Uuid,
     primary_key=True,
     default=uuid.uuid4,
   )
@@ -20,7 +17,6 @@ class Course(Base):
   )
   code: Mapped[str] = mapped_column(String(7))
   name: Mapped[str] = mapped_column(String(150))
-  recommended_year: Mapped[int]
+  year: Mapped[int]
   cycle: Mapped[str] = mapped_column(String(1))
   credits: Mapped[int]
-  color: Mapped[Color] = mapped_column(ColorType())
