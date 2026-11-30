@@ -26,5 +26,4 @@ class Section(Base):
   )
   course_lab_id: Mapped[uuid.UUID | None]
   label: Mapped[str] = mapped_column(String(1))
-  professor_name: Mapped[str] = mapped_column(String(150))
   schedule: Mapped[str] = mapped_column(String(255))

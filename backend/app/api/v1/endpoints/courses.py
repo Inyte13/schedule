@@ -4,7 +4,7 @@ from typing import Literal
 from app.core.database import SessionDep
 from app.schemas.course_schema import CourseCycleResponse, CourseResponseDetail
 from app.services.course_service import course_service
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 
 router = APIRouter(tags=['Courses'], prefix='/courses')
 
@@ -15,5 +15,9 @@ async def get_all(session: SessionDep, cycle: Literal['A', 'B']):
 
 
 @router.get('/{id}', response_model=CourseResponseDetail)
-async def get_all_sections(session: SessionDep, id: uuid.UUID):
-  return await course_service.get_all_sections(session, id)
+async def get_all_sections(
+  session: SessionDep,
+  id: uuid.UUID,
+  academic_year: int = Query(default=2026, ge=2000, le=2100),
+):
+  return await course_service.get_all_sections(session, id, academic_year)

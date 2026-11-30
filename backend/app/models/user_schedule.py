@@ -17,4 +17,5 @@ class UserSchedule(Base):
     ForeignKey('users.id', ondelete='CASCADE')
   )
   name: Mapped[str | None] = mapped_column(String(100))
+  academic_year: Mapped[int]
   created_at: Mapped[date] = mapped_column(server_default=func.now())

@@ -53,17 +53,19 @@ class CourseService:
     return parsed_schedule
 
   async def get_all_sections(
-    self, session: AsyncSession, course_id: UUID
+    self, session: AsyncSession, course_id: UUID, academic_year: int
   ) -> CourseResponseDetail:
-    sections = await section_repository.get_all_by_course(session, course_id)
+    sections_professor_names = await section_repository.get_all_by_course(
+      session, course_id, academic_year
+    )
     course_sections: list[SectionResponse] = []
     lab_sections: list[SectionResponse] = []
 
-    for section in sections:
+    for section, professor_name in sections_professor_names:
       section_response = SectionResponse(
         id=section.id,
         label=section.label,
-        professor_name=section.professor_name,
+        professor_name=professor_name,
         schedule=self.parse_schedule(section.schedule),
       )
       if section.course_lab_id is None:

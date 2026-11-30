@@ -12,6 +12,7 @@ from app.models import (  # noqa: F401
   course_lab,
   refresh_token,
   schedule_section,
+  section_professor,
   section,
   study_plan,
   user,
