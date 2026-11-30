@@ -11,4 +11,4 @@ class StudyPlan(Base):
     primary_key=True,
     default=uuid.uuid4,
   )
-  year: Mapped[int]
+  year: Mapped[int] = mapped_column(unique=True)
