@@ -1,10 +1,11 @@
 import uuid
 from typing import Literal
 
-from app.core.database import SessionDep
+from app.core.constants import DEFAULT_ACADEMIC_YEAR
+from app.core.database import QueryAcademicYear, SessionDep
 from app.schemas.course_schema import CourseCycleResponse, CourseResponseDetail
 from app.services.course_service import course_service
-from fastapi import APIRouter, Query
+from fastapi import APIRouter
 
 router = APIRouter(tags=['Courses'], prefix='/courses')
 
@@ -18,6 +19,6 @@ async def get_all(session: SessionDep, cycle: Literal['A', 'B']):
 async def get_all_sections(
   session: SessionDep,
   id: uuid.UUID,
-  academic_year: int = Query(default=2026, ge=2000, le=2100),
+  academic_year: QueryAcademicYear = DEFAULT_ACADEMIC_YEAR,
 ):
   return await course_service.get_all_sections(session, id, academic_year)

@@ -30,5 +30,4 @@ class CourseYearResponse(BaseModel):
 
 class CourseCycleResponse(BaseModel):
   model_config = {'from_attributes': True}
-  cycle: str
   years: list[CourseYearResponse]

@@ -1,14 +1,14 @@
-from datetime import date
 from typing import Annotated
 
-from app.core.settings import get_settings
-from fastapi import Depends, Path, Query
+from fastapi import Depends, Query
 from sqlalchemy.ext.asyncio import (
   AsyncSession,
   async_sessionmaker,
   create_async_engine,
 )
 from sqlalchemy.orm import DeclarativeBase
+
+from app.core.settings import get_settings
 
 
 class Base(DeclarativeBase):
@@ -38,11 +38,7 @@ async def get_session():
 
 SessionDep = Annotated[AsyncSession, Depends(get_session)]
 
-PathDate = Annotated[
-  date,
-  Path(..., openapi_examples={'example': {'value': date.today().isoformat()}}),
-]
-QueryDate = Annotated[
-  date,
-  Query(..., openapi_examples={'example': {'value': date.today().isoformat()}}),
+QueryAcademicYear = Annotated[
+  int,
+  Query(ge=2000, le=2100),
 ]

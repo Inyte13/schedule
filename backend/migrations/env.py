@@ -11,12 +11,12 @@ from app.models import (  # noqa: F401
   course,
   course_lab,
   refresh_token,
-  schedule_section,
-  section_professor,
   section,
+  section_schedule,
   study_plan,
   user,
   user_schedule,
+  user_schedule_section,
 )
 from app.models.types import ColorType
 from sqlalchemy import pool

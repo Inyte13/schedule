@@ -46,27 +46,27 @@ class CourseService:
   def parse_schedule(self, schedule: str) -> dict[str, list[int]]:
     parsed_schedule: dict[str, list[int]] = {}
 
-    for day_str in schedule.split(';'):
-      day, blocks = day_str.split(':')
-      parsed_schedule[day] = [int(block) for block in blocks.split(',')]
+    for day_str in schedule.split(";"):
+      day, blocks = day_str.split(":")
+      parsed_schedule[day] = [int(block) for block in blocks.split(",")]
 
     return parsed_schedule
 
   async def get_all_sections(
     self, session: AsyncSession, course_id: UUID, academic_year: int
   ) -> CourseResponseDetail:
-    sections_professor_names = await section_repository.get_all_by_course(
+    section_schedules = await section_repository.get_all_by_course(
       session, course_id, academic_year
     )
     course_sections: list[SectionResponse] = []
     lab_sections: list[SectionResponse] = []
 
-    for section, professor_name in sections_professor_names:
+    for section, section_schedule in section_schedules:
       section_response = SectionResponse(
         id=section.id,
         label=section.label,
-        professor_name=professor_name,
-        schedule=self.parse_schedule(section.schedule),
+        professor_name=section_schedule.professor_name,
+        schedule=self.parse_schedule(section_schedule.schedule),
       )
       if section.course_lab_id is None:
         course_sections.append(section_response)
