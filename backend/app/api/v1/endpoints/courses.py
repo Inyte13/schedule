@@ -3,14 +3,14 @@ from typing import Literal
 
 from app.core.constants import DEFAULT_ACADEMIC_YEAR
 from app.core.database import QueryAcademicYear, SessionDep
-from app.schemas.course_schema import CourseCycleResponse, CourseResponseDetail
+from app.schemas.course_schema import CourseResponseDetail, CourseYearResponse
 from app.services.course_service import course_service
 from fastapi import APIRouter
 
 router = APIRouter(tags=['Courses'], prefix='/courses')
 
 
-@router.get('', response_model=CourseCycleResponse)
+@router.get('', response_model=list[CourseYearResponse])
 async def get_all(session: SessionDep, cycle: Literal['A', 'B']):
   return await course_service.get_all(session, cycle)
 

@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.orm import DeclarativeBase
 
+from app.core.constants import MAX_ACADEMIC_YEAR, MIN_ACADEMIC_YEAR
 from app.core.settings import get_settings
 
 
@@ -40,5 +41,5 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 
 QueryAcademicYear = Annotated[
   int,
-  Query(ge=2000, le=2100),
+  Query(ge=MIN_ACADEMIC_YEAR, le=MAX_ACADEMIC_YEAR),
 ]

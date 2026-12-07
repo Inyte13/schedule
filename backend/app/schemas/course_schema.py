@@ -16,18 +16,13 @@ class CourseResponse(BaseModel):
   has_lab: bool
 
 
-class CourseResponseDetail(BaseModel):
-  model_config = {'from_attributes': True}
-  sections: list[SectionResponse]
-  lab: CourseLabResponseDetail | None = None
-
-
 class CourseYearResponse(BaseModel):
   model_config = {'from_attributes': True}
   year: int
   courses: list[CourseResponse]
 
 
-class CourseCycleResponse(BaseModel):
+class CourseResponseDetail(BaseModel):
   model_config = {'from_attributes': True}
-  years: list[CourseYearResponse]
+  sections: list[SectionResponse]
+  lab: CourseLabResponseDetail | None = None

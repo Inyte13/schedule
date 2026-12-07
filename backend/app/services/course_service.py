@@ -7,7 +7,6 @@ from app.repositories.course_repository import course_repository
 from app.repositories.section_repository import section_repository
 from app.schemas.course_lab_schema import CourseLabResponseDetail
 from app.schemas.course_schema import (
-  CourseCycleResponse,
   CourseResponse,
   CourseResponseDetail,
   CourseYearResponse,
@@ -21,7 +20,7 @@ class CourseService:
 
   async def get_all(
     self, session: AsyncSession, cycle: str
-  ) -> CourseCycleResponse:
+  ) -> list[CourseYearResponse]:
     courses = await self.repository.get_all(session, cycle)
     labs_ids = await course_lab_repository.get_all(session, cycle)
     years: dict[int, list[CourseResponse]] = {}
@@ -34,21 +33,18 @@ class CourseService:
           has_lab=course.id in labs_ids,
         )
       )
-    return CourseCycleResponse(
-      cycle=cycle,
-      years=[
-        CourseYearResponse(year=year, courses=courses)
-        for year, courses in years.items()
-      ],
-    )
+    return [
+      CourseYearResponse(year=year, courses=courses)
+      for year, courses in years.items()
+    ]
 
   # schedule: L:1,2;X:1,2,3;V:3,4
   def parse_schedule(self, schedule: str) -> dict[str, list[int]]:
     parsed_schedule: dict[str, list[int]] = {}
 
-    for day_str in schedule.split(";"):
-      day, blocks = day_str.split(":")
-      parsed_schedule[day] = [int(block) for block in blocks.split(",")]
+    for day_str in schedule.split(';'):
+      day, blocks = day_str.split(':')
+      parsed_schedule[day] = [int(block) for block in blocks.split(',')]
 
     return parsed_schedule
 
